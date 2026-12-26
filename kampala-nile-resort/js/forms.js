@@ -1,0 +1,6 @@
+
+document.addEventListener("DOMContentLoaded",()=>{
+ const configs=[["bookingForm","moonBookings","bookingMessage","Your reservation enquiry has been saved in this browser. It is not yet confirmed."],["feedbackForm","moonFeedback","feedbackMessage","Thank you. Your feedback has been saved."],["contactForm","moonMessages","contactMessage","Your message has been saved in this browser."]];
+ configs.forEach(([id,key,msg,text])=>{const f=document.getElementById(id);if(!f)return;f.addEventListener("submit",e=>{e.preventDefault();const arr=JSON.parse(localStorage.getItem(key)||"[]");arr.push({...Object.fromEntries(new FormData(f).entries()),created:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(arr));const el=document.getElementById(msg);el.textContent=text;el.style.display="block";f.reset();});});
+ const a=document.getElementById("accountForm");if(a)a.addEventListener("submit",e=>{e.preventDefault();const u=JSON.parse(localStorage.getItem("moonGuests")||"[]");u.push(Object.fromEntries(new FormData(a).entries()));localStorage.setItem("moonGuests",JSON.stringify(u));const m=document.getElementById("accountMessage");m.textContent="Guest profile saved in this browser.";m.style.display="block";a.reset();});
+});
